@@ -1,13 +1,17 @@
- :root {
-  --bg: #151515;
-  --page-bg: #1E2225;
-  --border: #3e494f;
-  --card: #272C30;
-  --text: #e8f1f4;
-  --text-muted: #AEB4B8;
-  --accent: #3CC8BC;
+:root {
+  --bg: #0e0e1a;
+  --page-bg: #141428;
+  --border: #30305a;
+  --card: #1c1c36;
+  --text: #eceeff;
+  --textMuted: #a2a5c6;
+  --text-muted: #a2a5c6;
+  --accent: #4fd1c5;
+  --accent-2: #f6ad55;
   --font-main: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
 }
+
 .text {
   color: var(--text);
   font-weight: 300;
@@ -23,26 +27,74 @@
   align-items: center;
   margin: 0;
 }
- 
+
+/* Hovering a link reveals < > brackets around it */
 .navBtn {
-    position: relative;
-    display: inline-block;
-    text-decoration: none;
-    }
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
 
-@media (min-width: 768px) and (hover: hover){
-    .navBtn:not(.clicked):hover {
-        -webkit-text-stroke: 0.1px var(--text);
-        transform: translateY(-2px);
-        transition: all .2s ease;
-        }
+.navBtn::before,
+.navBtn::after {
+  position: absolute;
+  top: 50%;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
 
+.navBtn::before {
+  content: "<";
+  left: -0.95em;
+  color: var(--accent);
+  transform: translate(6px, -50%);
+}
+
+.navBtn::after {
+  content: ">";
+  right: -0.95em;
+  color: var(--accent-2);
+  transform: translate(-6px, -50%);
+}
+
+/* Active link keeps its brackets */
+.navBtn.clicked {
+  color: var(--accent);
+}
+
+.navBtn.clicked::before,
+.navBtn.clicked::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .navBtn:not(.clicked):hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .navBtn:not(.clicked):hover::before,
+  .navBtn:not(.clicked):hover::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
 }
 
 @media (max-width: 768px) {
-    .navBtn:active {
-        -webkit-text-stroke: 0.1px var(--text);
-        transform: translateY(-4px);
-        transition: all .05s;
-        }
+  .navBtn:active {
+    color: var(--accent);
+    transform: translateY(-4px);
+    transition: all 0.05s;
+  }
+
+  .navBtn:active::before,
+  .navBtn:active::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
 }

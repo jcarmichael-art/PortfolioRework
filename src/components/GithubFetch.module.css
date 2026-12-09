@@ -1,13 +1,15 @@
 :root {
-    --bg: #151515;
-    --page-bg: #1E2225;
-    --border: #3e494f;
-    --card: #272C30;
-    --text: #e8f1f4;
-    --textMuted: #AEB4B8;
-    --text-muted: #AEB4B8;
-    --accent: #3CC8BC;
-    --font-main: "IBM Plex Sans", system-ui, sans-serif;
+  --bg: #0e0e1a;
+  --page-bg: #141428;
+  --border: #30305a;
+  --card: #1c1c36;
+  --text: #eceeff;
+  --textMuted: #a2a5c6;
+  --text-muted: #a2a5c6;
+  --accent: #4fd1c5;
+  --accent-2: #f6ad55;
+  --font-main: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
 }
 
 .text {
@@ -28,11 +30,12 @@
 .controlsRow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   padding: 24px 24px 0;
 }
 
-/* Section title next to the select */
+/* Section title wrapped in code brackets: < Projects /> */
 .sectionTitle {
   color: var(--text);
   font-size: 24px;
@@ -41,15 +44,31 @@
   white-space: nowrap;
 }
 
-/* Sort select. Name matches the class used in GithubFetch.jsx.
-   Margin is 0 now because spacing comes from .controlsRow.
+.sectionTitle::before {
+  content: "<";
+  margin-right: 0.45em;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.sectionTitle::after {
+  content: "/>";
+  margin-left: 0.45em;
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* Sort select wrapper. Name matches the class used in GithubFetch.jsx.
+   Margin is 0 because spacing comes from .controlsRow.
    Placed after .mutedText so it wins over that rule. */
 .custonSelectWraper {
   margin: 0;
 }
 
 /* Card grid: as many columns as fit, never narrower than 300px.
-   Side margins match the About and Skills sections; the thin line sits below. */
+   Side margins match the About and Skills sections; the gradient line sits below. */
 .container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
@@ -58,24 +77,80 @@
     box-sizing: border-box;
     padding: 22px 0 1.5rem;
     margin: 0 1.5rem 1rem;
-    border-bottom: 0.5px solid var(--border);
+    border-bottom: 1px solid;
+    border-image: linear-gradient(90deg, var(--accent), var(--accent-2) 28%, var(--border) 65%, transparent) 1;
 }
 
+/* Card with teal / orange corner brackets that grow on hover */
 .box {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 8px;
     box-sizing: border-box;
     min-height: 150px;
     padding: 22px;
-    border: 1.5px solid var(--border);
-    border-radius: .5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
     background-color: var(--card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.box::before,
+.box::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    transition: width 0.25s ease, height 0.25s ease;
+}
+
+.box::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid var(--accent);
+    border-left: 2px solid var(--accent);
+    border-top-left-radius: 6px;
+}
+
+.box::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid var(--accent-2);
+    border-right: 2px solid var(--accent-2);
+    border-bottom-right-radius: 6px;
+}
+
+.box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.box:hover::before,
+.box:hover::after {
+    width: 34px;
+    height: 34px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .box,
+    .box::before,
+    .box::after {
+        transition: none;
+    }
+
+    .box:hover {
+        transform: none;
+    }
 }
 
 /* Repo name: first element in each card */
 .box > :first-child {
-    font-size: 22px;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 .box .mutedText {
@@ -90,7 +165,10 @@
     border: none;
     color: var(--textMuted);
     font: inherit;
-    font-weight: 300;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     cursor: pointer;
     transition: color 0.2s ease;
 }
@@ -99,6 +177,7 @@
     content: "\2192";
     display: inline-block;
     margin-left: 6px;
+    color: var(--accent-2);
     transition: transform 0.2s ease;
 }
 
@@ -122,17 +201,38 @@ select, ::picker(select) {
 
 select {
     width: 150px;
+    padding: 8px 12px;
+    background-color: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
 
+select:hover,
+select:focus-visible {
+    border-color: var(--accent);
+}
+
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+select::picker-icon {
+    color: var(--accent);
 }
 
 /* 2. Target and style the dropdown menu container (the picker dialog) */
 ::picker(select) {
     top: calc(anchor(bottom) + 10px);
-    background-color: var(--bg);
-    border: 2px solid var(--accent);
+    background-color: var(--card);
+    border: 1px solid var(--accent);
     border-radius: 8px;
-    padding: 10px;
-    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+    padding: 8px;
+    box-shadow: 4px 4px 0 var(--accent-2);
 }
 
 /* 3. Style individual option elements inside the picker menu */
@@ -140,11 +240,21 @@ select option {
   padding: 8px 12px;
   color: var(--textMuted);
   border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 14px;
 }
 
 /* 4. Style the option when hovered or focused */
 select option:hover {
   background-color: var(--accent);
-  color: var(--border);
+  color: var(--page-bg);
   cursor: pointer;
+}
+
+select option:checked {
+  color: var(--accent-2);
+}
+
+select option:checked:hover {
+  color: var(--page-bg);
 }

@@ -5,12 +5,29 @@
   padding: 24px 0 8px;
 }
 
+/* Section heading wrapped in code brackets: < Work History /> */
 .sectionTitle {
   margin: 0 0 22px;
-  color: var(--text, #e8f1f4);
+  color: var(--text, #eceeff);
   font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-weight: 300;
   font-size: 24px;
+}
+
+.sectionTitle::before {
+  content: "<";
+  margin-right: 0.45em;
+  color: var(--accent, #4fd1c5);
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace);
+  font-weight: 500;
+}
+
+.sectionTitle::after {
+  content: "/>";
+  margin-left: 0.45em;
+  color: var(--accent-2, #f6ad55);
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace);
+  font-weight: 500;
 }
 
 /* One job: dates on the left, details on the right */
@@ -18,71 +35,87 @@
   display: grid;
   grid-template-columns: 170px 1fr;
   gap: 0 24px;
-  padding-bottom: 26px;
 }
 
 .date {
   padding-top: 4px;
   text-align: right;
-  color: var(--text-muted, #AEB4B8);
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-weight: 300;
-  font-size: 15px;
+  color: var(--text-muted, #a2a5c6);
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 
 .date em {
   font-style: normal;
-  color: var(--accent, #3CC8BC);
+  color: var(--accent-2, #f6ad55);
 }
 
-/* Right column with the timeline line and dot */
+/* Right column: the timeline line is the left border, the diamond is the marker */
 .body {
   position: relative;
   padding-left: 28px;
+  padding-bottom: 26px;
+  border-left: 1px solid var(--border, #30305a);
+}
+
+/* No line trailing off below the last job */
+.job:last-child .body {
+  border-left-color: transparent;
+  padding-bottom: 8px;
 }
 
 .body::before {
   content: "";
   position: absolute;
-  left: -7px;
+  left: -6.5px;
   top: 8px;
   width: 12px;
   height: 12px;
   box-sizing: border-box;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent, #3CC8BC);
-  background-color: var(--page-bg, #1E2225);
+  border-radius: 2px;
+  border: 1.5px solid var(--accent, #4fd1c5);
+  background-color: var(--page-bg, #141428);
+  transform: rotate(45deg);
 }
 
-/* Current job: filled dot */
+/* Current job: filled diamond with a soft halo */
 .now .body::before {
-  background-color: var(--accent, #3CC8BC);
+  background-color: var(--accent, #4fd1c5);
+  box-shadow: 0 0 0 4px rgba(79, 209, 197, 0.18);
 }
 
 .company {
   margin: 0;
-  color: var(--text, #e8f1f4);
+  color: var(--text, #eceeff);
   font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-weight: 300;
   font-size: 22px;
 }
 
 .title {
-  margin: 2px 0 8px;
-  color: var(--accent, #3CC8BC);
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-weight: 300;
-  font-size: 15px;
+  margin: 4px 0 10px;
+  color: var(--accent, #4fd1c5);
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .bullets {
   margin: 0;
   padding-left: 18px;
-  color: var(--text-muted, #AEB4B8);
+  color: var(--text-muted, #a2a5c6);
   font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-weight: 300;
   font-size: 15px;
   line-height: 1.6;
+}
+
+.bullets li::marker {
+  color: var(--accent-2, #f6ad55);
 }
 
 /* Phones: dates move above the details */

@@ -1,21 +1,25 @@
 :root {
-  --bg: #151515;
-  --page-bg: #1E2225;
-  --border: #3e494f;
-  --card: #272C30;
-  --text: #e8f1f4;
-  --textMuted: #AEB4B8;
-  --accent: #3CC8BC;
+  --bg: #0e0e1a;
+  --page-bg: #141428;
+  --border: #30305a;
+  --card: #1c1c36;
+  --text: #eceeff;
+  --textMuted: #a2a5c6;
+  --text-muted: #a2a5c6;
+  --accent: #4fd1c5;
+  --accent-2: #a85a12;
   --font-main: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
 }
 
 .container {
-    border-bottom: .5px solid var(--border);
-    padding-bottom: 1rem;
+    border-bottom: 1px solid;
+    border-image: linear-gradient(90deg, var(--accent), var(--accent-2) 28%, var(--border) 65%, transparent) 1;
+    padding-bottom: 1.25rem;
     margin: 0 1.5rem 1rem;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
 }
 
 @media (max-width: 767px) {
@@ -37,7 +41,6 @@
 }
 
 .mutedText {
-
     white-space: pre-line;
     color: var(--textMuted);
     font-weight: 300;
@@ -46,12 +49,13 @@
     margin: 0;
 }
 
-
+/* Rounded square (same shape as the favicon) with a hard orange offset shadow */
 img {
     margin-top: 1rem;
     width: 125px;
     height: 125px;
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: 22%;
     border: 2px solid var(--accent);
+    box-shadow: 6px 6px 0 #a85a12;
 }

@@ -1,4 +1,4 @@
-/* Skills section: heading, then labeled groups of chips, with a thin line below */
+/* Skills section: heading, then labeled groups of chips, with a gradient line below */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -7,29 +7,52 @@
   box-sizing: border-box;
   padding: 24px 0 1rem;
   margin: 0 1.5rem 1rem;
-  border-bottom: 0.5px solid var(--border, #3e494f);
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, var(--accent, #4fd1c5), var(--accent-2, #f6ad55) 28%, var(--border, #30305a) 65%, transparent) 1;
 }
 
-/* Section heading: matches the "Projects" title */
+/* Section heading: matches the "Projects" title, wrapped in code brackets */
 .text {
   flex-basis: 100%;
   margin: 0 0 6px;
-  color: var(--text, #e8f1f4);
+  color: var(--text, #eceeff);
   font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-weight: 300;
   font-size: 24px;
+}
+
+.text::before {
+  content: "<";
+  margin-right: 0.45em;
+  color: var(--accent, #4fd1c5);
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace);
+  font-weight: 500;
+}
+
+.text::after {
+  content: "/>";
+  margin-left: 0.45em;
+  color: var(--accent-2, #f6ad55);
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace);
+  font-weight: 500;
 }
 
 /* Group labels: "Languages", "Software", "Hands-On" */
 .mutedText {
   flex-basis: 100%;
   margin: 8px 0 0;
-  color: var(--text-muted, #AEB4B8);
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--text-muted, #a2a5c6);
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace);
   font-weight: 400;
-  font-size: 14px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.mutedText::before {
+  content: "// ";
+  color: var(--accent-2, #f6ad55);
+  letter-spacing: 0;
 }
 
 /* Extra breathing room above the 2nd and 3rd labels, which follow a chip */
@@ -40,20 +63,21 @@
 /* One chip */
 .tag {
   display: inline-block;
-  padding: 6px 16px;
-  border: 1px solid var(--accent, #3CC8BC);
-  border-radius: 999px;
-  background-color: transparent;
-  color: var(--accent, #3CC8BC);
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-weight: 300;
-  font-size: 15px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent, #4fd1c5);
+  border-radius: 6px;
+  background-color: rgba(79, 209, 197, 0.07);
+  color: var(--accent, #4fd1c5);
+  font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace);
+  font-weight: 400;
+  font-size: 14px;
   line-height: 1.4;
   white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .tag:hover {
-  background-color: var(--accent, #3CC8BC);
-  color: var(--page-bg, #1E2225);
+  background-color: var(--accent, #4fd1c5);
+  color: var(--page-bg, #141428);
+  transform: translateY(-2px);
 }

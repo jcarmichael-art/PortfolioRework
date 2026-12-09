@@ -9,7 +9,8 @@ export default function Skills()
 {
 
     const skills = {
-    'languages': [ 'Python', 'SQLite', 'HTML', 'CSS', 'JavaScript', 'React', 'G-code', 'Git'],
+    'languages': [ 'Python', 'SQLite', 'HTML', 'CSS', 'JavaScript', 'React', 'Django', 'PostgreSQL', 'G-code', 'Git'],
+
 
     'software': ['Visual Studio Code', 'Partmaker', 'Solidworks', 'Fusion 360', 'Cura', 
                 'GrabCAD', 'Excel', 'Autodesk Multichannel Editor'],
